@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>图12 系统流程图 · ShuZhuo</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 16px;
+      font-family: "Microsoft YaHei", "SimSun", sans-serif;
+      background: #f5f5f5;
+    }
+    .wrap {
+      max-width: 980px;
+      margin: 0 auto;
+      background: #fff;
+      border: 1px solid #ccc;
+      padding: 12px 8px 16px;
+    }
+    h1 {
+      text-align: center;
+      font-size: 16px;
+      margin: 0 0 8px;
+    }
+    .hint {
+      text-align: center;
+      font-size: 11px;
+      color: #555;
+      margin-bottom: 4px;
+    }
+    svg {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+    figcaption {
+      text-align: center;
+      margin-top: 10px;
+      font-size: 13px;
+      font-weight: 600;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <h1>基于 STM32 的坐姿（桌面）环境监测系统流程图</h1>
+    <p class="hint">流程覆盖：设备初始化、WiFi/MQTT 连接、传感采集、阈值判断、APP 显示、Flask 入库与远程控制</p>
+
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 1180" font-family="Microsoft YaHei, SimSun, sans-serif">
+      <defs>
+        <marker id="mk" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto">
+          <polygon points="0 0, 6 3, 0 6" fill="#000" />
+        </marker>
+      </defs>
+
+      <!-- 形状：主流程居中，异常回路在左，APP/服务端支路在右 -->
+      <g fill="none" stroke="#000" stroke-width="1.05">
+        <rect x="370" y="18" width="120" height="34" rx="15" ry="15" />
+        <rect x="330" y="80" width="200" height="42" />
+        <rect x="330" y="145" width="200" height="58" />
+        <rect x="330" y="230" width="200" height="42" />
+        <polygon points="430,278 520,320 430,362 340,320" />
+        <rect x="70" y="296" width="190" height="48" />
+
+        <rect x="330" y="400" width="200" height="42" />
+        <polygon points="430,450 520,492 430,534 340,492" />
+        <rect x="70" y="468" width="190" height="48" />
+
+        <rect x="330" y="575" width="200" height="58" />
+        <polygon points="430,660 520,705 430,750 340,705" />
+        <rect x="70" y="681" width="190" height="48" />
+
+        <rect x="330" y="790" width="200" height="42" />
+        <rect x="650" y="770" width="190" height="48" />
+        <rect x="650" y="845" width="190" height="48" />
+
+        <polygon points="430,860 540,905 430,950 320,905" />
+        <rect x="70" y="881" width="190" height="48" />
+        <rect x="650" y="940" width="190" height="48" />
+        <rect x="650" y="1015" width="190" height="48" />
+        <rect x="330" y="1015" width="200" height="42" />
+        <rect x="370" y="1105" width="120" height="34" rx="15" ry="15" />
+      </g>
+
+      <!-- 文本 -->
+      <g fill="#000" font-size="13" text-anchor="middle">
+        <text x="430" y="40">开始</text>
+        <text x="430" y="105">系统上电</text>
+        <text x="430" y="169">
+          <tspan x="430" dy="0">初始化 STM32、I/O、定时器</tspan>
+          <tspan x="430" dy="16">OLED、传感器、PWM 执行器</tspan>
+        </text>
+        <text x="430" y="255">ESP8266 连接 WiFi</text>
+        <text x="430" y="316">
+          <tspan x="430" dy="0">WiFi</tspan>
+          <tspan x="430" dy="16">连接成功?</tspan>
+        </text>
+        <text x="165" y="316">
+          <tspan x="165" dy="0">OLED 显示网络异常</tspan>
+          <tspan x="165" dy="16">延时后重新连接</tspan>
+        </text>
+        <text x="430" y="425">连接 EMQX 并订阅控制主题</text>
+        <text x="430" y="488">
+          <tspan x="430" dy="0">MQTT</tspan>
+          <tspan x="430" dy="16">连接成功?</tspan>
+        </text>
+        <text x="165" y="488">
+          <tspan x="165" dy="0">记录诊断阶段</tspan>
+          <tspan x="165" dy="16">重新执行 MQTT 连接</tspan>
+        </text>
+        <text x="430" y="599">
+          <tspan x="430" dy="0">启动采样、显示、通信任务</tspan>
+          <tspan x="430" dy="16">周期采集温湿度/光照/距离/红外</tspan>
+        </text>
+        <text x="430" y="701">
+          <tspan x="430" dy="0">数据是否有效</tspan>
+          <tspan x="430" dy="16">且达到发布周期?</tspan>
+        </text>
+        <text x="165" y="701">
+          <tspan x="165" dy="0">沿用上次有效值</tspan>
+          <tspan x="165" dy="16">刷新 OLED 本地显示</tspan>
+        </text>
+        <text x="430" y="815">发布 MQTT 遥测 JSON</text>
+        <text x="745" y="790">
+          <tspan x="745" dy="0">Android APP 订阅遥测</tspan>
+          <tspan x="745" dy="16">显示实时仪表盘</tspan>
+        </text>
+        <text x="745" y="865">
+          <tspan x="745" dy="0">上传 Flask 服务端</tspan>
+          <tspan x="745" dy="16">入库并同步告警</tspan>
+        </text>
+        <text x="430" y="901">
+          <tspan x="430" dy="0">超过阈值</tspan>
+          <tspan x="430" dy="16">或收到控制?</tspan>
+        </text>
+        <text x="165" y="901">
+          <tspan x="165" dy="0">保持正常显示</tspan>
+          <tspan x="165" dy="16">继续下一轮采样</tspan>
+        </text>
+        <text x="745" y="960">
+          <tspan x="745" dy="0">监护人修改阈值</tspan>
+          <tspan x="745" dy="16">或远程控制设备</tspan>
+        </text>
+        <text x="745" y="1035">
+          <tspan x="745" dy="0">设备解析控制帧</tspan>
+          <tspan x="745" dy="16">更新阈值/灯光/风扇/舵机</tspan>
+        </text>
+        <text x="430" y="1040">执行告警/控制动作</text>
+        <text x="430" y="1127">继续循环</text>
+      </g>
+
+      <g fill="#000" font-size="11">
+        <text x="442" y="382">是</text>
+        <text x="300" y="314">否</text>
+        <text x="442" y="552">是</text>
+        <text x="300" y="486">否</text>
+        <text x="442" y="770">是</text>
+        <text x="300" y="699">否</text>
+        <text x="442" y="970">是</text>
+        <text x="285" y="899">否</text>
+      </g>
+
+      <!-- 连线 -->
+      <g fill="none" stroke="#000" stroke-width="1">
+        <line x1="430" y1="52" x2="430" y2="80" marker-end="url(#mk)" />
+        <line x1="430" y1="122" x2="430" y2="145" marker-end="url(#mk)" />
+        <line x1="430" y1="203" x2="430" y2="230" marker-end="url(#mk)" />
+        <line x1="430" y1="272" x2="430" y2="278" marker-end="url(#mk)" />
+
+        <path d="M 340 320 L 260 320" marker-end="url(#mk)" />
+        <path d="M 165 296 L 165 251 L 330 251" marker-end="url(#mk)" />
+        <line x1="430" y1="362" x2="430" y2="400" marker-end="url(#mk)" />
+        <line x1="430" y1="442" x2="430" y2="450" marker-end="url(#mk)" />
+
+        <path d="M 340 492 L 260 492" marker-end="url(#mk)" />
+        <path d="M 165 468 L 165 421 L 330 421" marker-end="url(#mk)" />
+        <line x1="430" y1="534" x2="430" y2="575" marker-end="url(#mk)" />
+        <line x1="430" y1="633" x2="430" y2="660" marker-end="url(#mk)" />
+
+        <path d="M 340 705 L 260 705" marker-end="url(#mk)" />
+        <path d="M 165 729 L 165 760 L 300 760 L 300 604 L 330 604" marker-end="url(#mk)" />
+        <line x1="430" y1="750" x2="430" y2="790" marker-end="url(#mk)" />
+
+        <line x1="530" y1="811" x2="650" y2="811" marker-end="url(#mk)" />
+        <line x1="745" y1="818" x2="745" y2="845" marker-end="url(#mk)" />
+        <line x1="430" y1="832" x2="430" y2="860" marker-end="url(#mk)" />
+
+        <path d="M 320 905 L 260 905" marker-end="url(#mk)" />
+        <path d="M 165 929 L 165 1122 L 370 1122" marker-end="url(#mk)" />
+        <line x1="745" y1="893" x2="745" y2="940" marker-end="url(#mk)" />
+        <line x1="745" y1="988" x2="745" y2="1015" marker-end="url(#mk)" />
+        <path d="M 650 1036 L 530 1036" marker-end="url(#mk)" />
+        <line x1="430" y1="950" x2="430" y2="1015" marker-end="url(#mk)" />
+        <line x1="430" y1="1057" x2="430" y2="1105" marker-end="url(#mk)" />
+        <path d="M 430 1139 L 430 1165 L 300 1165 L 300 604 L 330 604" marker-end="url(#mk)" />
+      </g>
+    </svg>
+
+    <figcaption>图 12　系统流程图</figcaption>
+  </div>
+</body>
+</html>

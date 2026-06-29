@@ -1,0 +1,19 @@
+# 编译产物
+F103/Objects/
+F103/Listings/
+*.uvguix.*
+*.axf
+*.o
+*.d
+*.crf
+
+# Android
+Android_ShuZhuo/.gradle/
+Android_ShuZhuo/app/build/
+Android_ShuZhuo/local.properties
+*.apk
+
+# 系统垃圾
+__pycache__/
+*.pyc
+.DS_Store

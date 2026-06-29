@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>图15 ER图 · ShuZhuo</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 24px;
+      font-family: "Microsoft YaHei", "SimSun", sans-serif;
+      background: #f5f5f5;
+      color: #000;
+    }
+    .sheet {
+      max-width: 1180px;
+      margin: 0 auto;
+      background: #fff;
+      border: 1px solid #999;
+      padding: 18px 16px 22px;
+    }
+    h1 {
+      text-align: center;
+      font-size: 17px;
+      font-weight: 700;
+      margin: 0 0 12px;
+    }
+    svg {
+      display: block;
+      width: 100%;
+      height: auto;
+      background-image:
+        linear-gradient(#ececec 1px, transparent 1px),
+        linear-gradient(90deg, #ececec 1px, transparent 1px);
+      background-size: 20px 20px;
+    }
+    figcaption {
+      text-align: center;
+      margin-top: 14px;
+      font-size: 14px;
+      font-weight: 600;
+    }
+  </style>
+</head>
+<body>
+  <div class="sheet">
+    <h1>基于 STM32 的坐姿（桌面）环境监测系统 ER 图</h1>
+
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 760" font-family="Microsoft YaHei, SimSun, sans-serif">
+      <defs>
+        <style>
+          .entity { fill: #fff; stroke: #000; stroke-width: 1.7; }
+          .attr { fill: #fff; stroke: #000; stroke-width: 1.4; }
+          .rel { fill: #fff; stroke: #000; stroke-width: 1.6; }
+          .line { stroke: #000; stroke-width: 1.4; fill: none; }
+          .txt { fill: #000; font-size: 15px; text-anchor: middle; dominant-baseline: middle; }
+          .small { fill: #000; font-size: 13px; text-anchor: middle; dominant-baseline: middle; }
+          .card { fill: #000; font-size: 14px; text-anchor: middle; dominant-baseline: middle; }
+        </style>
+      </defs>
+
+      <!-- ========== 上排实体 ========== -->
+      <rect class="entity" x="95" y="145" width="120" height="64" />
+      <text class="txt" x="155" y="177">用户</text>
+      <rect class="entity" x="565" y="145" width="130" height="64" />
+      <text class="txt" x="630" y="177">监测设备</text>
+      <rect class="entity" x="1030" y="145" width="130" height="64" />
+      <text class="txt" x="1095" y="177">告警记录</text>
+
+      <!-- ========== 下排实体 ========== -->
+      <rect class="entity" x="95" y="545" width="130" height="64" />
+      <text class="txt" x="160" y="577">阈值记录</text>
+      <rect class="entity" x="565" y="545" width="130" height="64" />
+      <text class="txt" x="630" y="577">遥测数据</text>
+      <rect class="entity" x="1030" y="545" width="130" height="64" />
+      <text class="txt" x="1095" y="577">操作日志</text>
+
+      <!-- 用户属性 -->
+      <ellipse class="attr" cx="55" cy="58" rx="45" ry="24" />
+      <text class="small" x="55" y="58">用户ID</text>
+      <ellipse class="attr" cx="155" cy="42" rx="48" ry="24" />
+      <text class="small" x="155" y="42">用户名</text>
+      <ellipse class="attr" cx="265" cy="58" rx="54" ry="24" />
+      <text class="small" x="265" y="58">用户角色</text>
+      <ellipse class="attr" cx="55" cy="265" rx="54" ry="24" />
+      <text class="small" x="55" y="265">登录时间</text>
+      <line class="line" x1="115" y1="145" x2="55" y2="82" />
+      <line class="line" x1="155" y1="145" x2="155" y2="66" />
+      <line class="line" x1="200" y1="145" x2="265" y2="82" />
+      <line class="line" x1="112" y1="209" x2="55" y2="241" />
+
+      <!-- 设备属性 -->
+      <ellipse class="attr" cx="520" cy="58" rx="52" ry="24" />
+      <text class="small" x="520" y="58">设备ID</text>
+      <ellipse class="attr" cx="630" cy="42" rx="58" ry="24" />
+      <text class="small" x="630" y="42">设备名称</text>
+      <ellipse class="attr" cx="750" cy="58" rx="58" ry="24" />
+      <text class="small" x="750" y="58">设备状态</text>
+      <line class="line" x1="585" y1="145" x2="520" y2="82" />
+      <line class="line" x1="630" y1="145" x2="630" y2="66" />
+      <line class="line" x1="675" y1="145" x2="750" y2="82" />
+
+      <!-- 告警属性 -->
+      <ellipse class="attr" cx="985" cy="58" rx="50" ry="24" />
+      <text class="small" x="985" y="58">告警ID</text>
+      <ellipse class="attr" cx="1095" cy="42" rx="54" ry="24" />
+      <text class="small" x="1095" y="42">告警类型</text>
+      <ellipse class="attr" cx="1215" cy="58" rx="54" ry="24" />
+      <text class="small" x="1215" y="58">告警状态</text>
+      <ellipse class="attr" cx="1215" cy="270" rx="58" ry="24" />
+      <text class="small" x="1215" y="270">触发时间</text>
+      <line class="line" x1="1050" y1="145" x2="985" y2="82" />
+      <line class="line" x1="1095" y1="145" x2="1095" y2="66" />
+      <line class="line" x1="1140" y1="145" x2="1215" y2="82" />
+      <line class="line" x1="1150" y1="209" x2="1215" y2="246" />
+
+      <!-- 阈值属性 -->
+      <ellipse class="attr" cx="55" cy="470" rx="50" ry="24" />
+      <text class="small" x="55" y="470">记录ID</text>
+      <ellipse class="attr" cx="205" cy="455" rx="72" ry="24" />
+      <text class="small" x="205" y="455">温度/距离阈值</text>
+      <ellipse class="attr" cx="55" cy="690" rx="66" ry="24" />
+      <text class="small" x="55" y="690">舵机/提醒阈值</text>
+      <ellipse class="attr" cx="235" cy="690" rx="54" ry="24" />
+      <text class="small" x="235" y="690">保存时间</text>
+      <line class="line" x1="110" y1="545" x2="55" y2="494" />
+      <line class="line" x1="175" y1="545" x2="205" y2="479" />
+      <line class="line" x1="115" y1="609" x2="55" y2="666" />
+      <line class="line" x1="200" y1="609" x2="235" y2="666" />
+
+      <!-- 遥测属性 -->
+      <ellipse class="attr" cx="490" cy="470" rx="50" ry="24" />
+      <text class="small" x="490" y="470">数据ID</text>
+      <ellipse class="attr" cx="630" cy="455" rx="68" ry="24" />
+      <text class="small" x="630" y="455">温湿度/光照</text>
+      <ellipse class="attr" cx="775" cy="470" rx="68" ry="24" />
+      <text class="small" x="775" y="470">距离/红外</text>
+      <ellipse class="attr" cx="775" cy="690" rx="58" ry="24" />
+      <text class="small" x="775" y="690">上报时间</text>
+      <line class="line" x1="585" y1="545" x2="490" y2="494" />
+      <line class="line" x1="630" y1="545" x2="630" y2="479" />
+      <line class="line" x1="675" y1="545" x2="775" y2="494" />
+      <line class="line" x1="680" y1="609" x2="775" y2="666" />
+
+      <!-- 日志属性 -->
+      <ellipse class="attr" cx="975" cy="470" rx="50" ry="24" />
+      <text class="small" x="975" y="470">日志ID</text>
+      <ellipse class="attr" cx="1110" cy="455" rx="54" ry="24" />
+      <text class="small" x="1110" y="455">操作类型</text>
+      <ellipse class="attr" cx="975" cy="690" rx="46" ry="24" />
+      <text class="small" x="975" y="690">来源</text>
+      <ellipse class="attr" cx="1165" cy="690" rx="54" ry="24" />
+      <text class="small" x="1165" y="690">操作时间</text>
+      <line class="line" x1="1050" y1="545" x2="975" y2="494" />
+      <line class="line" x1="1100" y1="545" x2="1110" y2="479" />
+      <line class="line" x1="1055" y1="609" x2="975" y2="666" />
+      <line class="line" x1="1140" y1="609" x2="1165" y2="666" />
+
+      <!-- 关系：用户管理设备 -->
+      <polygon class="rel" points="390,145 440,177 390,209 340,177" />
+      <text class="txt" x="390" y="177">管理</text>
+      <line class="line" x1="215" y1="177" x2="340" y2="177" />
+      <line class="line" x1="440" y1="177" x2="565" y2="177" />
+      <text class="card" x="245" y="162">1</text>
+      <text class="card" x="535" y="162">N</text>
+
+      <!-- 关系：用户设置阈值 -->
+      <polygon class="rel" points="160,320 210,352 160,384 110,352" />
+      <text class="txt" x="160" y="352">设置</text>
+      <line class="line" x1="155" y1="209" x2="160" y2="320" />
+      <line class="line" x1="160" y1="384" x2="160" y2="545" />
+      <text class="card" x="175" y="250">1</text>
+      <text class="card" x="175" y="515">N</text>
+
+      <!-- 关系：设备上报遥测 -->
+      <polygon class="rel" points="630,320 680,352 630,384 580,352" />
+      <text class="txt" x="630" y="352">上报</text>
+      <line class="line" x1="630" y1="209" x2="630" y2="320" />
+      <line class="line" x1="630" y1="384" x2="630" y2="545" />
+      <text class="card" x="645" y="250">1</text>
+      <text class="card" x="645" y="515">N</text>
+
+      <!-- 关系：遥测触发告警 -->
+      <polygon class="rel" points="895,320 945,352 895,384 845,352" />
+      <text class="txt" x="895" y="352">触发</text>
+      <path class="line" d="M 695 577 L 845 577 L 845 352" />
+      <path class="line" d="M 945 352 L 1095 352 L 1095 209" />
+      <text class="card" x="730" y="562">1</text>
+      <text class="card" x="1110" y="250">N</text>
+
+      <!-- 关系：用户产生日志 -->
+      <polygon class="rel" points="895,545 945,577 895,609 845,577" />
+      <text class="txt" x="895" y="577">记录</text>
+      <path class="line" d="M 215 165 L 300 165 L 300 735 L 895 735 L 895 609" />
+      <line class="line" x1="945" y1="577" x2="1030" y2="577" />
+      <text class="card" x="315" y="690">1</text>
+      <text class="card" x="1000" y="562">N</text>
+    </svg>
+
+    <figcaption>图 15　ER 图</figcaption>
+  </div>
+</body>
+</html>

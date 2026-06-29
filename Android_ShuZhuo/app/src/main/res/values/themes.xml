@@ -1,0 +1,35 @@
+<resources xmlns:tools="http://schemas.android.com/tools">
+
+    <style name="Base.Theme.ShuZhuo" parent="Theme.Material3.DayNight.NoActionBar">
+        <item name="colorPrimary">@color/brand_primary</item>
+        <item name="colorPrimaryVariant">@color/brand_primary_dark</item>
+        <item name="colorSecondary">@color/brand_secondary</item>
+        <item name="android:windowBackground">@color/bg_app</item>
+        <item name="android:statusBarColor">@color/brand_primary</item>
+    </style>
+
+    <style name="Theme.ShuZhuo" parent="Base.Theme.ShuZhuo" />
+
+    <!-- Card-ish container used by all the dashboard / form screens. -->
+    <style name="ShuZhuo.Card" parent="">
+        <item name="android:background">@drawable/bg_card_rounded</item>
+        <item name="android:padding">16dp</item>
+    </style>
+
+    <style name="ShuZhuo.Title" parent="">
+        <item name="android:textColor">@color/text_primary</item>
+        <item name="android:textSize">18sp</item>
+        <item name="android:textStyle">bold</item>
+    </style>
+
+    <style name="ShuZhuo.Label" parent="">
+        <item name="android:textColor">@color/text_secondary</item>
+        <item name="android:textSize">13sp</item>
+    </style>
+
+    <style name="ShuZhuo.Value" parent="">
+        <item name="android:textColor">@color/text_primary</item>
+        <item name="android:textSize">22sp</item>
+        <item name="android:textStyle">bold</item>
+    </style>
+</resources>

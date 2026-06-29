@@ -1,0 +1,161 @@
+<resources>
+    <string name="app_name">&#x5750;&#x59FF;&#x76D1;&#x6D4B;</string>
+
+    <!-- Auth -->
+    <string name="login_title">&#x767B;&#x5F55;</string>
+    <string name="register_title">&#x6CE8;&#x518C;</string>
+    <string name="hint_username">&#x7528;&#x6237;&#x540D;</string>
+    <string name="hint_password">&#x5BC6;&#x7801;</string>
+    <string name="hint_password_confirm">&#x786E;&#x8BA4;&#x5BC6;&#x7801;</string>
+    <string name="btn_login">&#x767B;&#x5F55;</string>
+    <string name="btn_register">&#x6CE8;&#x518C;</string>
+    <string name="link_to_register">&#x6CA1;&#x6709;&#x8D26;&#x53F7;&#xFF1F;&#x7ACB;&#x5373;&#x6CE8;&#x518C;</string>
+    <string name="login_flask_hint"><![CDATA[未进主界面前可在此改地址；保存于本机。模拟器访问本机 Flask 常用 http://10.0.2.2:5000/]]></string>
+    <string name="link_to_login">&#x5DF2;&#x6709;&#x8D26;&#x53F7;&#xFF1F;&#x8FD4;&#x56DE;&#x767B;&#x5F55;</string>
+    <string name="msg_login_failed">&#x767B;&#x5F55;&#x5931;&#x8D25;&#xFF0C;&#x8BF7;&#x68C0;&#x67E5;&#x7528;&#x6237;&#x540D;&#x6216;&#x5BC6;&#x7801;&#x3002;</string>
+    <string name="msg_register_ok">&#x6CE8;&#x518C;&#x6210;&#x529F;&#xFF0C;&#x8BF7;&#x767B;&#x5F55;&#x3002;</string>
+    <string name="msg_register_taken">&#x6CE8;&#x518C;&#x5931;&#x8D25;&#xFF0C;&#x7528;&#x6237;&#x540D;&#x53EF;&#x80FD;&#x5DF2;&#x5B58;&#x5728;&#x3002;</string>
+    <string name="msg_password_mismatch">&#x4E24;&#x6B21;&#x8F93;&#x5165;&#x7684;&#x5BC6;&#x7801;&#x4E0D;&#x4E00;&#x81F4;&#x3002;</string>
+    <string name="msg_empty_fields">&#x8BF7;&#x586B;&#x5199;&#x5B8C;&#x6574;&#x4FE1;&#x606F;&#x3002;</string>
+    <string name="msg_username_too_short">&#x7528;&#x6237;&#x540D;&#x81F3;&#x5C11;&#x9700;&#x8981; 3 &#x4F4D;&#x3002;</string>
+    <string name="msg_password_too_short">&#x5BC6;&#x7801;&#x81F3;&#x5C11;&#x9700;&#x8981; 6 &#x4F4D;&#x3002;</string>
+    <string name="msg_server_unreachable">&#x65E0;&#x6CD5;&#x8FDE;&#x63A5;&#x5230;&#x670D;&#x52A1;&#x5668;&#x3002;</string>
+
+    <!-- Bottom nav -->
+    <string name="tab_dashboard">&#x5B9E;&#x65F6;</string>
+    <string name="tab_desk">桌面</string>
+    <string name="tab_thresholds">&#x9608;&#x503C;</string>
+    <string name="tab_settings">&#x8BBE;&#x7F6E;</string>
+
+    <string-array name="desk_hours_labels">
+        <item>最近 24 小时</item>
+        <item>最近 7 天</item>
+        <item>最近 30 天</item>
+    </string-array>
+
+    <!-- Desk usage (IR blocked = 桌面使用 / 红外遮挡) -->
+    <string name="desk_usage_title">桌面使用情况</string>
+    <string name="desk_usage_hint">根据 Flask 中已保存的遥测记录分析：红外光束被遮挡的连续时段视为「桌面使用」。需设备端已开启上云（遥测写入数据库）。</string>
+    <string name="desk_usage_range">查询范围</string>
+    <string name="desk_usage_refresh">从服务器查询</string>
+    <string name="desk_usage_loading">正在查询…</string>
+    <string name="desk_usage_empty">所选时段内没有红外遮挡记录，或遥测尚未入库。</string>
+    <string name="desk_usage_error">查询失败：%1$s</string>
+    <string name="desk_usage_session_ongoing">进行中（最后一条仍为遮挡）</string>
+    <string name="desk_usage_line_duration">遮挡时长约 %1$d 秒 · 采样点 %2$d 个</string>
+    <string name="desk_usage_line_temp">温度 平均 %1$s℃ 最高 %2$s℃</string>
+    <string name="desk_usage_line_rh">湿度 平均 %1$s%%</string>
+    <string name="desk_usage_line_dist">距离 最小 %1$s cm 最大 %2$s cm</string>
+    <string name="desk_usage_line_servo">舵机末次角度 %1$s°</string>
+    <string name="desk_usage_na">--</string>
+
+    <!-- Connection -->
+    <string name="conn_disconnected">&#x79BB;&#x7EBF;</string>
+    <string name="conn_connecting">&#x8FDE;&#x63A5;&#x4E2D;...</string>
+    <string name="conn_connected">&#x5DF2;&#x8FDE;&#x63A5;</string>
+    <string name="conn_error">&#x9519;&#x8BEF;</string>
+
+    <!-- Dashboard -->
+    <string name="card_temperature">&#x6E29;&#x5EA6;</string>
+    <string name="card_humidity">&#x6E7F;&#x5EA6;</string>
+    <string name="card_light">&#x5149;&#x7167;</string>
+    <string name="card_distance">&#x8DDD;&#x79BB;</string>
+    <string name="card_ir">&#x7EA2;&#x5916;</string>
+    <string name="card_servo">&#x8235;&#x673A;</string>
+    <string name="dashboard_servo_title">SG90 &#x8235;&#x673A;&#x63A7;&#x5236;</string>
+    <string name="dashboard_servo_status_unknown">&#x6682;&#x65E0;&#x8235;&#x673A;&#x72B6;&#x6001;&#x3002;</string>
+    <string name="dashboard_servo_status_auto">&#x5F53;&#x524D;&#xFF1A;&#x81EA;&#x52A8;&#x6A21;&#x5F0F;&#xFF0C;&#x5B9E;&#x9645;&#x89D2;&#x5EA6; %1$d&#176;</string>
+    <string name="dashboard_servo_status_manual">&#x5F53;&#x524D;&#xFF1A;&#x624B;&#x52A8; %1$d&#176;&#xFF0C;&#x5B9E;&#x9645;&#x89D2;&#x5EA6; %2$d&#176;</string>
+    <string name="dashboard_servo_wait_auto">&#x5DF2;&#x4E0B;&#x53D1;&#xFF1A;&#x5207;&#x6362;&#x5230;&#x8235;&#x673A;&#x81EA;&#x52A8;&#x6A21;&#x5F0F;&#x3002;</string>
+    <string name="dashboard_servo_wait_manual">&#x5DF2;&#x4E0B;&#x53D1;&#xFF1A;&#x5207;&#x6362;&#x5230;&#x8235;&#x673A; %1$d&#176;&#x3002;</string>
+    <string name="dashboard_servo_auto">&#x81EA;&#x52A8;</string>
+    <string name="dashboard_servo_deg_0">0&#176;</string>
+    <string name="dashboard_servo_deg_90">90&#176;</string>
+    <string name="dashboard_servo_deg_180">180&#176;</string>
+    <string name="dashboard_led_title">HW-269 &#x706F;&#x5149;&#x63A7;&#x5236;</string>
+    <string name="dashboard_led_status_unknown">&#x6682;&#x65E0;&#x706F;&#x5149;&#x72B6;&#x6001;&#x3002;</string>
+    <string name="dashboard_led_status_auto">&#x5F53;&#x524D;&#xFF1A;&#x81EA;&#x52A8;&#x6A21;&#x5F0F;&#xFF0C;&#x4EAE;&#x5EA6; %1$d%%</string>
+    <string name="dashboard_led_status_manual">&#x5F53;&#x524D;&#xFF1A;&#x624B;&#x52A8;%1$s&#x6863;&#xFF0C;&#x4EAE;&#x5EA6; %2$d%%</string>
+    <string name="dashboard_led_wait_auto">&#x5DF2;&#x4E0B;&#x53D1;&#xFF1A;&#x5207;&#x6362;&#x5230;&#x81EA;&#x52A8;&#x6A21;&#x5F0F;&#x3002;</string>
+    <string name="dashboard_led_wait_manual">&#x5DF2;&#x4E0B;&#x53D1;&#xFF1A;&#x5207;&#x6362;&#x5230;&#x624B;&#x52A8;%1$s&#x6863;&#x3002;</string>
+    <string name="dashboard_led_auto">&#x81EA;&#x52A8;</string>
+    <string name="dashboard_led_low">&#x4F4E;</string>
+    <string name="dashboard_led_mid">&#x4E2D;</string>
+    <string name="dashboard_led_high">&#x9AD8;</string>
+    <string name="dashboard_fan_title">TB6612 &#x7535;&#x98CE;&#x6247;&#xFF08;PWM &#x624B;&#x52A8;&#x4E09;&#x6863;&#xFF09;</string>
+    <string name="dashboard_fan_status_unknown">&#x6682;&#x65E0;&#x98CE;&#x6247;&#x72B6;&#x6001;&#x3002;</string>
+    <string name="dashboard_fan_status">&#x5F53;&#x524D;&#xFF1A;%1$s&#xFF0C;PWM &#x7EA6; %2$d%%</string>
+    <string name="dashboard_fan_wait">&#x5DF2;&#x4E0B;&#x53D1;&#xFF1A;%1$s</string>
+    <string name="dashboard_fan_stop">&#x505C;&#x6B62;</string>
+    <string name="ir_clear">&#x901A;&#x7545;</string>
+    <string name="ir_blocked">&#x906E;&#x6321;</string>
+    <string name="unit_celsius">&#176;C</string>
+    <string name="unit_percent">%</string>
+    <string name="unit_cm">cm</string>
+    <string name="unit_deg">&#176;</string>
+    <string name="value_unknown">- -</string>
+    <string name="dashboard_no_data">&#x6682;&#x65E0; MQTT &#x5B9E;&#x65F6;&#x6570;&#x636E;&#x3002;</string>
+    <string name="dashboard_last_update">&#x6700;&#x8FD1;&#x66F4;&#x65B0;&#xFF1A;%1$s</string>
+    <string name="dashboard_history_title">Flask &#x5386;&#x53F2;&#x9065;&#x6D4B;</string>
+    <string name="dashboard_history_empty">Flask &#x4E2D;&#x6682;&#x65E0;&#x5386;&#x53F2;&#x9065;&#x6D4B;&#x3002;</string>
+    <string name="dashboard_history_loading">&#x6B63;&#x5728;&#x52A0;&#x8F7D;&#x5386;&#x53F2;&#x9065;&#x6D4B;...</string>
+
+    <!-- Thresholds -->
+    <string name="th_section_temp">&#x6E29;&#x5EA6;</string>
+    <string name="th_section_ir">&#x7EA2;&#x5916;&#x63D0;&#x9192;</string>
+    <string name="th_section_distance">&#x8DDD;&#x79BB;</string>
+    <string name="th_section_servo">舵机（模拟桌面旋转）</string>
+    <string name="th_temp_high">&#x9AD8;&#x6E29;&#x9608;&#x503C; (&#176;C)</string>
+    <string name="th_temp_recover">&#x6E29;&#x5EA6;&#x6062;&#x590D;&#x9608;&#x503C; (&#176;C)</string>
+    <string name="th_temp_repeat">&#x9AD8;&#x6E29;&#x91CD;&#x590D;&#x95F4;&#x9694; (ms)</string>
+    <string name="th_ir_repeat">&#x7EA2;&#x5916;&#x63D0;&#x9192;&#x95F4;&#x9694; (ms)</string>
+    <string name="th_ir_rest_after">&#x4F11;&#x606F;&#x63D0;&#x9192;&#x89E6;&#x53D1;&#x5EF6;&#x65F6; (ms)</string>
+    <string name="th_ir_rest_repeat">&#x4F11;&#x606F;&#x63D0;&#x9192;&#x91CD;&#x590D;&#x95F4;&#x9694; (ms)</string>
+    <string name="th_hcsr04_near">&#x8FC7;&#x8FD1;&#x8DDD;&#x79BB;&#x9608;&#x503C; (cm)</string>
+    <string name="th_near_repeat">&#x8FC7;&#x8FD1;&#x63D0;&#x9192;&#x91CD;&#x590D;&#x95F4;&#x9694; (ms)</string>
+    <string name="th_sg90_idle">书桌收起角度 (°)</string>
+    <string name="th_sg90_alarm">书桌展开角度 (°)</string>
+    <string name="th_apply">&#x901A;&#x8FC7; MQTT &#x4E0B;&#x53D1;</string>
+    <string name="th_reset">&#x6062;&#x590D;&#x9ED8;&#x8BA4;</string>
+    <string name="th_reset_mqtt_ok">&#x5DF2;&#x5C06;&#x9ED8;&#x8BA4;&#x53C2;&#x6570;&#x901A;&#x8FC7; MQTT &#x4E0B;&#x53D1;&#x5230;&#x8BBE;&#x5907;</string>
+    <string name="th_reset_mqtt_skip">&#x5DF2;&#x6062;&#x590D;&#x754C;&#x9762;&#x9ED8;&#x8BA4;&#xFF08;MQTT &#x79BB;&#x7EBF;&#xFF0C;&#x672A;&#x4E0B;&#x53D1;&#x5230;&#x8BBE;&#x5907;&#xFF09;</string>
+    <string name="th_msg_ok">&#x5DF2;&#x53D1;&#x5E03;&#x5230; %1$s</string>
+    <string name="th_msg_no_change">&#x672A;&#x68C0;&#x6D4B;&#x5230;&#x4FEE;&#x6539;&#x3002;</string>
+    <string name="th_msg_offline">MQTT &#x79BB;&#x7EBF;&#xFF0C;&#x65E0;&#x6CD5;&#x4E0B;&#x53D1;&#x3002;</string>
+    <string name="th_ack_title">MQTT &#x8BBE;&#x5907;&#x786E;&#x8BA4;</string>
+    <string name="th_ack_empty">&#x7B49;&#x5F85;&#x8BBE;&#x5907;&#x786E;&#x8BA4;&#x56DE;&#x6267;&#x3002;</string>
+    <string name="th_ack_waiting">&#x5DF2;&#x4E0B;&#x53D1;&#xFF0C;&#x7B49;&#x5F85; %1$s &#x56DE;&#x6267;...</string>
+    <string name="th_ack_ok">%1$s &#x5DF2;&#x786E;&#x8BA4;: Near=%2$dcm Servo=%3$d/%4$d Applied=%5$d Total=%6$d</string>
+    <string name="th_history_title">Flask &#x9608;&#x503C;&#x5386;&#x53F2;</string>
+    <string name="th_history_empty">Flask &#x4E2D;&#x6682;&#x65E0;&#x9608;&#x503C;&#x5386;&#x53F2;&#x3002;</string>
+    <string name="th_history_loading">&#x6B63;&#x5728;&#x52A0;&#x8F7D;&#x9608;&#x503C;&#x5386;&#x53F2;...</string>
+
+    <!-- Settings -->
+    <string name="set_section_broker">MQTT &#x4EE3;&#x7406;</string>
+    <string name="set_section_flask">Flask &#x670D;&#x52A1;</string>
+    <string name="set_section_topic">&#x4E3B;&#x9898;</string>
+    <string name="set_section_account">&#x8D26;&#x53F7;</string>
+    <string name="set_host">MQTT &#x5730;&#x5740; (IPv4)</string>
+    <string name="set_port">MQTT &#x7AEF;&#x53E3;</string>
+    <string name="set_user">MQTT &#x7528;&#x6237;&#x540D;&#xFF08;&#x53EF;&#x9009;&#xFF09;</string>
+    <string name="set_pass">MQTT &#x5BC6;&#x7801;&#xFF08;&#x53EF;&#x9009;&#xFF09;</string>
+    <string name="set_client_id">MQTT &#x5BA2;&#x6237;&#x7AEF; ID</string>
+    <string name="set_flask_base_url">Flask &#x670D;&#x52A1;&#x5730;&#x5740;</string>
+    <string name="set_flask_url_hint"><![CDATA[真机：与电脑同一 Wi-Fi，填电脑 IPv4，如 http://192.168.1.5:5000/（末尾 / 可省略）。\n模拟器访问本机 Flask：http://10.0.2.2:5000/\n电脑需放行入站 TCP 5000；Flask 用仓库内 flask_server.py 并确保 MySQL 可连。]]></string>
+    <string name="set_flask_test">&#x6D4B;&#x8BD5; Flask &#x8FDE;&#x63A5;</string>
+    <string name="toast_flask_ping_ok">Flask OK&#xFF1A;%1$s</string>
+    <string name="toast_flask_ping_fail">Flask &#x8FDE;&#x4E0D;&#x4E0A;&#xFF1A;%1$s</string>
+    <string name="set_device_id">&#x8BBE;&#x5907; ID</string>
+    <string name="set_topic_telemetry">&#x9065;&#x6D4B;&#x4E3B;&#x9898;</string>
+    <string name="set_topic_ctrl">&#x63A7;&#x5236;&#x4E3B;&#x9898;</string>
+    <string name="set_save">&#x4FDD;&#x5B58;&#x5E76;&#x91CD;&#x8FDE;</string>
+    <string name="set_reset_defaults">&#x6062;&#x590D;&#x9ED8;&#x8BA4;</string>
+    <string name="set_logout">&#x9000;&#x51FA;&#x767B;&#x5F55;</string>
+    <string name="set_logged_in_as">&#x5F53;&#x524D;&#x7528;&#x6237;&#xFF1A;%1$s</string>
+    <string name="set_saved">&#x8BBE;&#x7F6E;&#x5DF2;&#x4FDD;&#x5B58;&#x3002;</string>
+
+    <!-- Logs -->
+    <string name="logs_title">Flask &#x6700;&#x8FD1;&#x65E5;&#x5FD7;</string>
+    <string name="logs_empty">&#x6682;&#x65E0;&#x670D;&#x52A1;&#x7AEF;&#x65E5;&#x5FD7;&#x3002;</string>
+    <string name="logs_loading">&#x6B63;&#x5728;&#x52A0;&#x8F7D;&#x670D;&#x52A1;&#x7AEF;&#x65E5;&#x5FD7;...</string>
+</resources>

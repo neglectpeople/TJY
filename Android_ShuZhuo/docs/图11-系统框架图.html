@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>图11 系统框架图 · ShuZhuo</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 24px;
+      font-family: "Microsoft YaHei", "SimSun", sans-serif;
+      background: #f5f5f5;
+      color: #000;
+    }
+    .sheet {
+      max-width: 980px;
+      margin: 0 auto;
+      background: #fff;
+      border: 2px solid #000;
+      padding: 18px 16px 22px;
+    }
+    h1 {
+      text-align: center;
+      font-size: 17px;
+      font-weight: 700;
+      margin: 0 0 16px;
+    }
+    /* 外框：上方硬件层 + 下方应用通信层 */
+    .frame {
+      border: 1.5px solid #000;
+    }
+    /* 上：2×6 */
+    .hw-grid {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      grid-template-rows: repeat(2, minmax(50px, auto));
+      gap: 8px;
+      padding: 10px;
+      border-bottom: 1px solid #000;
+    }
+    .hw-cell {
+      border: 1px solid #000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      font-size: 12.5px;
+      line-height: 1.35;
+      padding: 6px 4px;
+    }
+    /* 下：三模块 */
+    .logic-row {
+      display: flex;
+      align-items: stretch;
+      justify-content: center;
+      padding: 44px 10px 12px;
+      gap: 0;
+    }
+    .link {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      font-weight: 700;
+      min-width: 60px;
+      user-select: none;
+    }
+    .link small {
+      display: block;
+      margin-top: 4px;
+      font-size: 10.5px;
+      font-weight: 400;
+      line-height: 1.25;
+      white-space: nowrap;
+    }
+    .module {
+      flex: 1 1 0;
+      min-width: 0;
+      border: 1px solid #000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      position: relative;
+      min-height: 92px;
+    }
+    .module-terminal::before {
+      content: "↕";
+      position: absolute;
+      left: 50%;
+      top: -34px;
+      transform: translateX(-50%);
+      font-size: 24px;
+      font-weight: 700;
+      line-height: 1;
+      background: #fff;
+      padding: 0 4px;
+    }
+    .module-title {
+      font-size: 12.5px;
+      font-weight: 700;
+      padding: 8px 6px;
+      line-height: 1.35;
+    }
+    figcaption {
+      text-align: center;
+      margin-top: 16px;
+      font-size: 14px;
+      font-weight: 600;
+    }
+    @media print {
+      body { background: #fff; }
+    }
+  </style>
+</head>
+<body>
+  <div class="sheet">
+    <h1>基于 STM32 的坐姿（桌面）环境监测系统框架图</h1>
+
+    <div class="frame">
+      <!-- 感知层与执行层：2×6（与教材图 11 同构） -->
+      <div class="hw-grid">
+        <div class="hw-cell">DHT11<br />温湿度传感器</div>
+        <div class="hw-cell">环境光照<br />检测模块</div>
+        <div class="hw-cell">HC-SR04<br />超声波测距</div>
+        <div class="hw-cell">红外反射<br />座椅检测</div>
+        <div class="hw-cell">OLED<br />液晶屏</div>
+        <div class="hw-cell">ESP8266-01S<br />WiFi 模块</div>
+        <div class="hw-cell">SG90<br />舵机</div>
+        <div class="hw-cell">HW-269<br />LED 补光灯</div>
+        <div class="hw-cell">TB6612<br />风扇驱动</div>
+        <div class="hw-cell">按键<br />参数/模式切换</div>
+        <div class="hw-cell">语音/串口<br />提示模块</div>
+        <div class="hw-cell">稳压电源<br />与复位电路</div>
+      </div>
+
+      <!-- 应用与通信层：服务器 ↔ APP ↔ STM32；内嵌协议 -->
+      <div class="logic-row">
+        <div class="module">
+          <div class="module-title">Flask 后端服务<br />MySQL 数据库</div>
+        </div>
+        <div class="link">↔<small>HTTP<br />REST API</small></div>
+        <div class="module">
+          <div class="module-title">坐姿监测 Android APP</div>
+        </div>
+        <div class="link">↔<small>EMQX<br />MQTT Broker</small></div>
+        <div class="module module-terminal">
+          <div class="module-title">坐姿环境监测终端<br />STM32F103C8T6</div>
+        </div>
+      </div>
+    </div>
+
+    <figcaption>图 11　系统框架图</figcaption>
+  </div>
+</body>
+</html>

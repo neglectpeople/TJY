@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="black">#FF000000</color>
+    <color name="white">#FFFFFFFF</color>
+
+    <color name="brand_primary">#1F6FEB</color>
+    <color name="brand_primary_dark">#1858BD</color>
+    <color name="brand_secondary">#22B07D</color>
+
+    <color name="bg_app">#F4F6FA</color>
+    <color name="bg_card">#FFFFFFFF</color>
+    <color name="text_primary">#101828</color>
+    <color name="text_secondary">#5C6573</color>
+    <color name="text_muted">#8A93A6</color>
+    <color name="divider">#E4E7EC</color>
+
+    <color name="ok_green">#1FAB6E</color>
+    <color name="warn_amber">#E89B2E</color>
+    <color name="error_red">#D24B4B</color>
+</resources>

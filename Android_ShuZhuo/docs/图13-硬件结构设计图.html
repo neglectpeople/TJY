@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>图13 硬件结构设计图 · ShuZhuo</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 20px;
+      font-family: "Microsoft YaHei", "SimSun", sans-serif;
+      background: #f5f5f5;
+      color: #000;
+    }
+    .sheet {
+      max-width: 900px;
+      margin: 0 auto;
+      background: #fff;
+      border: 2px solid #000;
+      padding: 16px 14px 20px;
+    }
+    h1 {
+      text-align: center;
+      font-size: 17px;
+      font-weight: 700;
+      margin: 0 0 8px;
+      line-height: 1.35;
+    }
+    .lead {
+      text-align: center;
+      font-size: 12px;
+      line-height: 1.45;
+      margin: 0 0 12px;
+      color: #222;
+    }
+    svg {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+    figcaption {
+      text-align: center;
+      margin-top: 14px;
+      font-size: 14px;
+      font-weight: 600;
+    }
+    @media print {
+      body { background: #fff; }
+    }
+  </style>
+</head>
+<body>
+  <div class="sheet">
+    <h1>基于 STM32F103C8T6 的坐姿（桌面）环境监测系统硬件结构设计图</h1>
+    <p class="lead">
+      主控为 STM32F103C8T6；外设经 GPIO、ADC、PWM、UART、I2C 与 MCU 双向连接；ESP8266 经 UART 接入 EMQX，与 Android APP、Flask 云端数据交互。
+    </p>
+
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 508" font-family="Microsoft YaHei, SimSun, sans-serif">
+      <defs>
+        <!-- 水平：起端反向三角 + 末端正向三角 = 双向 -->
+        <marker id="arR" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto">
+          <polygon points="0 0, 7 3.5, 0 7" fill="#000" />
+        </marker>
+        <marker id="arL" markerWidth="7" markerHeight="7" refX="1" refY="3.5" orient="auto">
+          <polygon points="7 0, 0 3.5, 7 7" fill="#000" />
+        </marker>
+        <!-- 竖向双箭头：起端用 auto-start-reverse，箭头背离路径起点（指向上框） -->
+        <marker id="vTip" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+          <polygon points="0 0, 8 4, 0 8" fill="#000" />
+        </marker>
+        <marker id="vTipRev" markerWidth="8" markerHeight="8" refX="1" refY="4" orient="auto-start-reverse">
+          <polygon points="0 0, 8 4, 0 8" fill="#000" />
+        </marker>
+      </defs>
+
+      <!-- 顶三格：APP、云 之间与 云、ESP 之间留足竖向空隙，双箭头才画得开 -->
+      <g fill="none" stroke="#000" stroke-width="1.15">
+        <rect x="38" y="18" width="120" height="24" />
+        <rect x="38" y="60" width="120" height="24" />
+        <rect x="38" y="102" width="120" height="28" />
+        <rect x="38" y="140" width="120" height="30" />
+        <rect x="38" y="178" width="120" height="30" />
+        <rect x="38" y="216" width="120" height="30" />
+        <rect x="38" y="254" width="120" height="30" />
+        <rect x="38" y="292" width="120" height="30" />
+
+        <rect x="278" y="102" width="92" height="220" />
+
+        <rect x="562" y="102" width="120" height="30" />
+        <rect x="562" y="140" width="120" height="30" />
+        <rect x="562" y="178" width="120" height="30" />
+        <rect x="562" y="216" width="120" height="30" />
+        <rect x="562" y="254" width="120" height="30" />
+        <rect x="562" y="292" width="120" height="30" />
+
+        <rect x="254" y="4" width="140" height="24" />
+        <rect x="264" y="338" width="120" height="26" />
+      </g>
+
+      <g fill="#000" font-size="10.5" text-anchor="middle">
+        <text x="98" y="34">Android APP</text>
+        <text x="98" y="76">Flask / 云侧服务</text>
+        <text x="98" y="120">ESP8266-01S（MQTT）</text>
+        <text x="98" y="158">DHT11 温湿度</text>
+        <text x="98" y="196">环境光照（LDR / ADC）</text>
+        <text x="98" y="234">HC-SR04 超声波</text>
+        <text x="98" y="272">TCRT5000反射式红外</text>
+        <text x="98" y="310">扩展传感器接口</text>
+
+        <text x="324" y="176">STM32</text>
+        <text x="324" y="194">F103C8T6</text>
+        <text x="324" y="212">主控单元</text>
+
+        <text x="622" y="120">SG90 舵机</text>
+        <text x="622" y="158">HW-269 LED 调光</text>
+        <text x="622" y="196">LU6288 语音（TTS）</text>
+        <text x="622" y="234">稳压电源与复位</text>
+        <text x="622" y="272">SWD 下载调试</text>
+        <text x="622" y="310">扩展执行器接口</text>
+
+        <text x="324" y="20">OLED 液晶屏（I2C）</text>
+        <text x="324" y="355">按键（菜单 / 模式）</text>
+      </g>
+
+      <g fill="none" stroke="#000" stroke-width="1.05">
+        <!-- APP ↔ 云 ↔ ESP：竖线约 18px，双箭头居中 -->
+        <line x1="98" y1="42" x2="98" y2="60" marker-start="url(#vTipRev)" marker-end="url(#vTip)" />
+        <line x1="98" y1="84" x2="98" y2="102" marker-start="url(#vTipRev)" marker-end="url(#vTip)" />
+        <line x1="158" y1="116" x2="278" y2="116" marker-start="url(#arL)" marker-end="url(#arR)" />
+        <line x1="158" y1="155" x2="278" y2="155" marker-start="url(#arL)" marker-end="url(#arR)" />
+        <line x1="158" y1="193" x2="278" y2="193" marker-start="url(#arL)" marker-end="url(#arR)" />
+        <line x1="158" y1="231" x2="278" y2="231" marker-start="url(#arL)" marker-end="url(#arR)" />
+        <line x1="158" y1="269" x2="278" y2="269" marker-start="url(#arL)" marker-end="url(#arR)" />
+        <line x1="158" y1="307" x2="278" y2="307" marker-start="url(#arL)" marker-end="url(#arR)" />
+
+        <line x1="370" y1="116" x2="562" y2="116" marker-start="url(#arL)" marker-end="url(#arR)" />
+        <line x1="370" y1="155" x2="562" y2="155" marker-start="url(#arL)" marker-end="url(#arR)" />
+        <line x1="370" y1="193" x2="562" y2="193" marker-start="url(#arL)" marker-end="url(#arR)" />
+        <line x1="370" y1="231" x2="562" y2="231" marker-start="url(#arL)" marker-end="url(#arR)" />
+        <line x1="370" y1="269" x2="562" y2="269" marker-start="url(#arL)" marker-end="url(#arR)" />
+        <line x1="370" y1="307" x2="562" y2="307" marker-start="url(#arL)" marker-end="url(#arR)" />
+
+        <line x1="324" y1="28" x2="324" y2="102" marker-start="url(#vTipRev)" marker-end="url(#vTip)" />
+        <line x1="324" y1="322" x2="324" y2="338" marker-start="url(#vTipRev)" marker-end="url(#vTip)" />
+      </g>
+    </svg>
+
+    <figcaption>图 13　硬件结构设计图</figcaption>
+  </div>
+</body>
+</html>

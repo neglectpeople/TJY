@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>图10 用例图 · 坐姿监测 ShuZhuo</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 24px;
+      font-family: "Microsoft YaHei", "SimSun", "PingFang SC", sans-serif;
+      background: #f5f5f5;
+      color: #000;
+    }
+    .wrap {
+      max-width: 1180px;
+      margin: 0 auto;
+      background: #fff;
+      border: 1px solid #ccc;
+      padding: 20px 16px 28px;
+    }
+    h1 {
+      text-align: center;
+      font-size: 17px;
+      font-weight: 700;
+      margin: 0 0 8px;
+    }
+    .sub {
+      text-align: center;
+      font-size: 12px;
+      color: #555;
+      margin-bottom: 12px;
+    }
+    svg {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+    figcaption {
+      text-align: center;
+      margin-top: 14px;
+      font-size: 14px;
+      font-weight: 600;
+    }
+    @media print {
+      body { background: #fff; }
+      .wrap { border: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <h1>基于 STM32 的坐姿（桌面）环境监测系统</h1>
+    <p class="sub">UML 用例图 · 仅保留“监护人”和“儿童”两个参与者，围绕坐姿监测、桌面环境监测、阈值配置与提醒反馈绘制</p>
+
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 1080" font-family="Microsoft YaHei, SimHei, sans-serif">
+      <defs>
+        <marker id="inc-arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto">
+          <polygon points="0 0, 7 3.5, 0 7" fill="#333" />
+        </marker>
+        <marker id="assoc-arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto">
+          <polygon points="0 0, 7 3.5, 0 7" fill="#000" />
+        </marker>
+      </defs>
+
+      <!-- 系统标题 -->
+      <text x="495" y="78" text-anchor="middle" font-size="18" font-weight="700">坐姿（桌面）环境监测系统</text>
+
+      <!-- 参与者：监护人 -->
+      <g id="actor-guardian" transform="translate(32, 430)" fill="none" stroke="#000" stroke-width="1.2">
+        <circle cx="42" cy="16" r="11" />
+        <line x1="42" y1="27" x2="42" y2="72" />
+        <line x1="42" y1="43" x2="15" y2="60" />
+        <line x1="42" y1="43" x2="69" y2="60" />
+        <line x1="42" y1="72" x2="18" y2="108" />
+        <line x1="42" y1="72" x2="66" y2="108" />
+        <text x="42" y="132" text-anchor="middle" font-size="15" font-weight="600" fill="#000" stroke="none">监护人</text>
+      </g>
+
+      <!-- 参与者：儿童 -->
+      <g id="actor-child" transform="translate(875, 430)" fill="none" stroke="#000" stroke-width="1.2">
+        <circle cx="42" cy="16" r="11" />
+        <line x1="42" y1="27" x2="42" y2="72" />
+        <line x1="42" y1="43" x2="15" y2="60" />
+        <line x1="42" y1="43" x2="69" y2="60" />
+        <line x1="42" y1="72" x2="18" y2="108" />
+        <line x1="42" y1="72" x2="66" y2="108" />
+        <text x="42" y="132" text-anchor="middle" font-size="15" font-weight="600" fill="#000" stroke="none">儿童</text>
+      </g>
+
+      <!-- 监护人主用例 -->
+      <g fill="none" stroke="#000" stroke-width="1.2">
+        <ellipse cx="275" cy="135" rx="88" ry="30" />
+        <ellipse cx="275" cy="260" rx="96" ry="32" />
+        <ellipse cx="275" cy="390" rx="96" ry="32" />
+        <ellipse cx="275" cy="520" rx="96" ry="32" />
+        <ellipse cx="275" cy="650" rx="96" ry="32" />
+        <ellipse cx="275" cy="780" rx="96" ry="32" />
+        <ellipse cx="275" cy="910" rx="96" ry="32" />
+      </g>
+      <g text-anchor="middle" font-size="14" fill="#000">
+        <text x="275" y="140">注册/登录</text>
+        <text x="275" y="265">查看实时监测</text>
+        <text x="275" y="395">查看桌面使用统计</text>
+        <text x="275" y="525">设置告警阈值</text>
+        <text x="275" y="655">远程控制设备</text>
+        <text x="275" y="785">查看告警与日志</text>
+        <text x="275" y="915">系统参数设置</text>
+      </g>
+
+      <!-- 儿童相关用例 -->
+      <g fill="none" stroke="#000" stroke-width="1.2">
+        <ellipse cx="735" cy="285" rx="88" ry="30" />
+        <ellipse cx="735" cy="520" rx="88" ry="30" />
+        <ellipse cx="735" cy="755" rx="88" ry="30" />
+      </g>
+      <g text-anchor="middle" font-size="14" fill="#000">
+        <text x="735" y="290">使用学习桌</text>
+        <text x="735" y="525">接收坐姿提醒</text>
+        <text x="735" y="760">调整坐姿/离桌</text>
+      </g>
+
+      <!-- 子用例：沿右侧半弧排布，保持教材图风格 -->
+      <g fill="none" stroke="#000" stroke-width="1">
+        <ellipse cx="510" cy="205" rx="76" ry="22" />
+        <ellipse cx="510" cy="260" rx="76" ry="22" />
+        <ellipse cx="510" cy="315" rx="76" ry="22" />
+        <ellipse cx="510" cy="365" rx="78" ry="22" />
+        <ellipse cx="510" cy="420" rx="78" ry="22" />
+        <ellipse cx="510" cy="495" rx="76" ry="22" />
+        <ellipse cx="510" cy="550" rx="76" ry="22" />
+        <ellipse cx="510" cy="605" rx="76" ry="22" />
+        <ellipse cx="510" cy="680" rx="76" ry="22" />
+        <ellipse cx="510" cy="735" rx="76" ry="22" />
+        <ellipse cx="510" cy="790" rx="76" ry="22" />
+        <ellipse cx="510" cy="845" rx="78" ry="22" />
+        <ellipse cx="510" cy="900" rx="78" ry="22" />
+        <ellipse cx="510" cy="950" rx="78" ry="22" />
+        <ellipse cx="510" cy="1000" rx="78" ry="22" />
+      </g>
+      <g text-anchor="middle" font-size="11.5" fill="#000">
+        <text x="510" y="209">温湿度/光照</text>
+        <text x="510" y="264">距离与坐姿</text>
+        <text x="510" y="319">红外占用状态</text>
+        <text x="510" y="369">占用时段查询</text>
+        <text x="510" y="424">学习时长分析</text>
+        <text x="510" y="499">温度阈值</text>
+        <text x="510" y="554">距离阈值</text>
+        <text x="510" y="609">遮挡时长阈值</text>
+        <text x="510" y="684">灯光控制</text>
+        <text x="510" y="739">风扇控制</text>
+        <text x="510" y="794">舵机调节</text>
+        <text x="510" y="849">告警记录</text>
+        <text x="510" y="904">操作日志</text>
+        <text x="510" y="954">设备连接参数</text>
+        <text x="510" y="1004">服务地址配置</text>
+      </g>
+
+      <!-- 参与者关联 -->
+      <g stroke="#000" stroke-width="1.1" fill="none" marker-end="url(#assoc-arrow)">
+        <line x1="110" y1="485" x2="187" y2="135" />
+        <line x1="110" y1="498" x2="179" y2="260" />
+        <line x1="110" y1="512" x2="179" y2="390" />
+        <line x1="110" y1="526" x2="179" y2="520" />
+        <line x1="110" y1="540" x2="179" y2="650" />
+        <line x1="110" y1="554" x2="179" y2="780" />
+        <line x1="110" y1="568" x2="179" y2="910" />
+        <line x1="875" y1="485" x2="823" y2="285" />
+        <line x1="875" y1="500" x2="823" y2="520" />
+        <line x1="875" y1="515" x2="823" y2="755" />
+      </g>
+
+      <!-- 包含关系 -->
+      <g fill="none" stroke="#333" stroke-width="1" stroke-dasharray="4,3" marker-end="url(#inc-arrow)">
+        <line x1="371" y1="260" x2="434" y2="205" />
+        <line x1="371" y1="260" x2="434" y2="260" />
+        <line x1="371" y1="260" x2="434" y2="315" />
+        <line x1="371" y1="390" x2="432" y2="365" />
+        <line x1="371" y1="390" x2="432" y2="420" />
+        <line x1="371" y1="520" x2="434" y2="495" />
+        <line x1="371" y1="520" x2="434" y2="550" />
+        <line x1="371" y1="520" x2="434" y2="605" />
+        <line x1="371" y1="650" x2="434" y2="680" />
+        <line x1="371" y1="650" x2="434" y2="735" />
+        <line x1="371" y1="650" x2="434" y2="790" />
+        <line x1="371" y1="780" x2="432" y2="845" />
+        <line x1="371" y1="780" x2="432" y2="900" />
+        <line x1="371" y1="910" x2="432" y2="950" />
+        <line x1="371" y1="910" x2="432" y2="1000" />
+      </g>
+
+      <!-- 儿童行为与提醒之间的扩展关系 -->
+      <g fill="none" stroke="#333" stroke-width="1" stroke-dasharray="2,3" marker-end="url(#inc-arrow)">
+        <line x1="735" y1="315" x2="735" y2="490" />
+        <line x1="735" y1="550" x2="735" y2="725" />
+        <path d="M 647 520 C 620 520, 600 520, 586 520" />
+      </g>
+
+      <g font-size="8.5" fill="#222" font-weight="500">
+        <text x="382" y="224">&lt;&lt;包含&gt;&gt;</text>
+        <text x="382" y="254">&lt;&lt;包含&gt;&gt;</text>
+        <text x="382" y="292">&lt;&lt;包含&gt;&gt;</text>
+        <text x="386" y="374">&lt;&lt;包含&gt;&gt;</text>
+        <text x="386" y="414">&lt;&lt;包含&gt;&gt;</text>
+        <text x="386" y="506">&lt;&lt;包含&gt;&gt;</text>
+        <text x="386" y="546">&lt;&lt;包含&gt;&gt;</text>
+        <text x="386" y="586">&lt;&lt;包含&gt;&gt;</text>
+        <text x="386" y="674">&lt;&lt;包含&gt;&gt;</text>
+        <text x="386" y="708">&lt;&lt;包含&gt;&gt;</text>
+        <text x="386" y="740">&lt;&lt;包含&gt;&gt;</text>
+        <text x="386" y="828">&lt;&lt;包含&gt;&gt;</text>
+        <text x="386" y="870">&lt;&lt;包含&gt;&gt;</text>
+        <text x="386" y="938">&lt;&lt;包含&gt;&gt;</text>
+        <text x="386" y="978">&lt;&lt;包含&gt;&gt;</text>
+        <text x="745" y="410">&lt;&lt;扩展&gt;&gt;</text>
+        <text x="745" y="645">&lt;&lt;包含&gt;&gt;</text>
+        <text x="610" y="508">&lt;&lt;扩展&gt;&gt;</text>
+      </g>
+    </svg>
+
+    <figcaption>图 10　用例图</figcaption>
+  </div>
+</body>
+</html>

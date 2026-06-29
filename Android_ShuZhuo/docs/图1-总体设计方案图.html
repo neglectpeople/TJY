@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>图1 总体设计方案图 · ShuZhuo</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 24px 32px 48px;
+      font-family: "Microsoft YaHei", "SimHei", "PingFang SC", sans-serif;
+      font-size: 14px;
+      line-height: 1.45;
+      color: #111;
+      background: #fafafa;
+    }
+    .sheet {
+      max-width: 980px;
+      margin: 0 auto;
+      background: #fff;
+      border: 1px solid #333;
+      padding: 20px 24px 28px;
+      box-shadow: 0 1px 4px rgba(0,0,0,.08);
+    }
+    h1 {
+      text-align: center;
+      font-size: 18px;
+      font-weight: 700;
+      margin: 0 0 20px;
+      letter-spacing: 0.02em;
+    }
+    table.arch {
+      width: 100%;
+      border-collapse: collapse;
+      table-layout: fixed;
+      border: 2px solid #000;
+    }
+    table.arch th,
+    table.arch td {
+      border: 1px solid #000;
+      vertical-align: middle;
+      padding: 14px 12px;
+    }
+    table.arch thead th {
+      text-align: center;
+      font-weight: 700;
+      font-size: 15px;
+      background: #e8e8e8;
+      padding: 12px;
+    }
+    table.arch .layer-col {
+      width: 22%;
+      text-align: center;
+      font-weight: 700;
+      font-size: 14px;
+      background: #f5f5f5;
+      line-height: 1.55;
+    }
+    table.arch .module-col {
+      width: 78%;
+      background: #fff;
+    }
+    .arrow-down {
+      text-align: center;
+      font-size: 18px;
+      line-height: 1.2;
+      padding: 4px 0;
+      color: #000;
+    }
+    .sensor-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+    .chip {
+      border: 1px solid #000;
+      padding: 8px 10px;
+      min-width: 108px;
+      text-align: center;
+      font-size: 12.5px;
+      background: #fff;
+    }
+    .box {
+      border: 1px solid #000;
+      padding: 10px 14px;
+      text-align: center;
+      margin: 0 auto;
+      max-width: 720px;
+      background: #fff;
+    }
+    .box strong { font-weight: 700; }
+    .app-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      align-items: stretch;
+      justify-content: center;
+    }
+    .app-block {
+      flex: 1 1 280px;
+      border: 1px solid #000;
+      padding: 12px 14px;
+      min-width: 260px;
+      background: #fff;
+    }
+    .app-block h3 {
+      margin: 0 0 10px;
+      font-size: 14px;
+      font-weight: 700;
+      text-align: center;
+      border-bottom: 1px solid #ccc;
+      padding-bottom: 8px;
+    }
+    .app-block ul {
+      margin: 0;
+      padding-left: 1.2em;
+    }
+    .app-block li { margin: 4px 0; }
+    figcaption {
+      text-align: center;
+      margin-top: 18px;
+      font-size: 14px;
+      font-weight: 600;
+    }
+    @media print {
+      body { background: #fff; padding: 12px; }
+      .sheet { box-shadow: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="sheet">
+    <h1>基于 STM32 的智能儿童书桌系统的设计与实现</h1>
+
+    <table class="arch" role="presentation">
+      <thead>
+        <tr>
+          <th style="width:22%">架构分层</th>
+          <th style="width:78%">模块构成</th>
+        </tr>
+      </thead>
+      <tbody>
+        <!-- 感知层 -->
+        <tr>
+          <td class="layer-col">感知层<br />数据采集</td>
+          <td class="module-col">
+            <div class="sensor-row">
+              <div class="chip">空气温湿度<br />（DHT）</div>
+              <div class="chip">环境光照<br />（LDR）</div>
+              <div class="chip">测距<br />（HC-SR04）</div>
+              <div class="chip">红外对射<br />（工位占用）</div>
+              <div class="chip">执行机构<br />（SG90 舵机等）</div>
+            </div>
+            <div class="arrow-down">↓</div>
+            <div class="box">
+              <strong>传感器接口电路</strong>（信号调理、电平匹配、驱动隔离）
+            </div>
+            <div class="arrow-down">↓</div>
+            <div class="box">
+              <strong>STM32 F103 微控制器</strong>：底层数据采集、阈值与告警逻辑执行、舵机/指示等控制；通过串口等外设与传输层模块对接
+            </div>
+          </td>
+        </tr>
+        <!-- 传输层 -->
+        <tr>
+          <td class="layer-col">传输层<br />数据传输</td>
+          <td class="module-col">
+            <div class="box" style="max-width: 680px;">
+              <strong>WiFi 通信模块（如 ESP-01S / ESP8266 等）</strong>：运行固件侧网络协议栈与
+              <strong>MQTT 客户端程序</strong>，与云端 MQTT Broker 建立长连接，完成<strong>遥测数据上行</strong>与<strong>控制 / 配置参数下行</strong>的双向数据传输
+            </div>
+          </td>
+        </tr>
+        <!-- 应用层 -->
+        <tr>
+          <td class="layer-col">应用层<br />数据应用</td>
+          <td class="module-col">
+            <div class="app-row">
+              <div class="app-block">
+                <h3>Flask 后端服务 + MySQL 数据库</h3>
+                <ul>
+                  <li><strong>MySQL</strong>：历史传感器数据、阈值版本、操作日志、告警记录持久化存储</li>
+                  <li><strong>Flask REST API</strong>：用户注册与登录、遥测入库与查询、阈值保存与历史、工位红外遮挡会话统计、操作日志与告警联动等业务处理</li>
+                </ul>
+              </div>
+              <div class="app-block">
+                <h3>Android 移动端 APP（ShuZhuo）</h3>
+                <ul>
+                  <li>基于 MQTT 的<strong>实时数据可视化</strong>展示（仪表盘）</li>
+                  <li>结合后端的<strong>历史数据查询</strong>与工位占用分析</li>
+                  <li><strong>参数阈值自定义设置</strong>（MQTT 下发至设备，并可同步至服务端）</li>
+                  <li>服务端规则下的<strong>异常告警</strong>与本地连接状态提示；系统与 Broker 连接配置</li>
+                </ul>
+              </div>
+            </div>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+
+    <figcaption>图 1　总体设计方案图</figcaption>
+  </div>
+</body>
+</html>
